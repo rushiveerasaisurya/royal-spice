@@ -5,7 +5,7 @@ A multi-page, 3D book-themed QR digital menu built with **React**, **Vite**, **B
 ## Connected Google Sheet
 - **Spreadsheet URL**: https://docs.google.com/spreadsheets/d/1Wjid-bQYIgRX0Lq_CZxjca-KHAD-NbF0Nt2HPocu34c/edit
 - **Tabs**:
-  - `Menu` (`category`, `name`, `description`, `price`, `image`, `non_veg`, `available`)
+  - `Menu` (`category`, `name`, `description`, `price`, `non_veg`, `available`)
   - `Restaurant` (`field`, `value`)
 
 > **Important for Live Browser Sync**: In Google Sheets, click **Share → General access → Anyone with the link (Viewer)** (or **File → Share → Publish to web → CSV**) so customer phones scanning your QR code can fetch live updates directly from Google Sheets without logging in.

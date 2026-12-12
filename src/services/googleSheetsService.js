@@ -74,25 +74,6 @@ function pickField(record, keys, fallback = '') {
   return fallback;
 }
 
-function resolveAssetUrl(rawPath) {
-  if (!rawPath || typeof rawPath !== 'string') {
-    return '';
-  }
-  const trimmed = rawPath.trim();
-  if (!trimmed) {
-    return '';
-  }
-  if (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('data:')
-  ) {
-    return trimmed;
-  }
-  const base = (import.meta?.env?.BASE_URL || '/').replace(/\/$/, '');
-  return trimmed.startsWith('/') ? `${base}${trimmed}` : `${base}/${trimmed}`;
-}
-
 export function normalizeRestaurantData(csvText) {
   const rows = csvToObjects(csvText);
   const defaultRows = csvToObjects(DEFAULT_RESTAURANT_CSV);
@@ -135,7 +116,6 @@ export function normalizeRestaurantData(csvText) {
     welcomeNote:
       mapped.welcome_note ||
       'Slow-simmered gravies, aromatic aged basmati rice, and charcoal-kissed tandoor delicacies crafted fresh to order.',
-    logo: resolveAssetUrl(mapped.logo || mapped.logo_url || ''),
     address: mapped.address || mapped.location || '',
     phone: mapped.phone || mapped.phone_number || mapped.contact || '',
     hours: mapped.hours || mapped.opening_hours || mapped.timings || '',
@@ -161,7 +141,6 @@ export function normalizeMenuCategories(csvText) {
       name,
       description: pickField(row, ['description', 'desc', 'details']),
       price: parsePrice(pickField(row, ['price', 'rate', 'amount', 'cost'], '0')),
-      image: resolveAssetUrl(pickField(row, ['image', 'image_url', 'photo', 'img'])),
       isNonVeg: parseBooleanFlag(pickField(row, ['non_veg', 'nonveg', 'is_non_veg'], 'true'), true),
       isAvailable: parseBooleanFlag(
         pickField(row, ['available', 'availability', 'status', 'in_stock'], 'true'),

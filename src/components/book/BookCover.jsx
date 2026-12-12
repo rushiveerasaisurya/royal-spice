@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { RoyalLogo } from '../Icons';
 
 export function BookCover({ restaurant, onOpenBook }) {
-  const [logoFailed, setLogoFailed] = useState(false);
-  const showCustomLogo = Boolean(restaurant.logo) && !logoFailed;
-
   return (
     <div
       className="rs-book-cover"
@@ -29,16 +26,7 @@ export function BookCover({ restaurant, onOpenBook }) {
           <span className="rs-cover-edition">{restaurant.edition || 'The Royal Tasting Book'}</span>
 
           <div className="rs-cover-emblem-wrap">
-            {showCustomLogo ? (
-              <img
-                src={restaurant.logo}
-                alt={`${restaurant.name} logo`}
-                className="rs-cover-custom-logo"
-                onError={() => setLogoFailed(true)}
-              />
-            ) : (
-              <RoyalLogo className="rs-cover-emblem" />
-            )}
+            <RoyalLogo className="rs-cover-emblem" />
           </div>
 
           <h1 className="rs-cover-title">{restaurant.name}</h1>

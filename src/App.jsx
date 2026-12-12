@@ -13,11 +13,12 @@ function BookSkeleton() {
         <div className="d-flex flex-column gap-3">
           {[1, 2, 3, 4].map((index) => (
             <div key={index} className="rs-skeleton-card">
-              <div className="rs-skeleton-box rs-skeleton-thumb" />
               <div className="flex-grow-1 d-flex flex-column gap-2 justify-content-center">
-                <div className="rs-skeleton-box" style={{ height: '18px', width: '55%' }} />
+                <div className="d-flex justify-content-between gap-3">
+                  <div className="rs-skeleton-box" style={{ height: '18px', width: '50%' }} />
+                  <div className="rs-skeleton-box" style={{ height: '18px', width: '16%' }} />
+                </div>
                 <div className="rs-skeleton-box" style={{ height: '13px', width: '88%' }} />
-                <div className="rs-skeleton-box" style={{ height: '13px', width: '42%' }} />
               </div>
             </div>
           ))}
